@@ -1,0 +1,23 @@
+<section class="calendar">
+  <div class="toolbar">
+    <h2 aria-live="polite">{{ title() }}</h2>
+
+    <div class="actions">
+      <button type="button" (click)="changeMonth(-1)" aria-label="Mês anterior">‹</button>
+      <button type="button" (click)="goToToday()">Hoje</button>
+      <button type="button" (click)="changeMonth(1)" aria-label="Próximo mês">›</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    @for (name of weekDays; track name) {
+      <span class="weekday">{{ name }}</span>
+    }
+
+    @for (day of days(); track day.key) {
+      <div class="day" [class.outside]="!day.inMonth" [class.today]="day.isToday">
+        <span class="number">{{ day.date.getDate() }}</span>
+      </div>
+    }
+  </div>
+</section>
