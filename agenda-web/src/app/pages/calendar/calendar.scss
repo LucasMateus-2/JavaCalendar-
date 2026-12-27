@@ -1,0 +1,97 @@
+$border: #d8dce3;
+$muted: #8a919e;
+$primary: #1d76db;
+
+:host {
+  display: block;
+}
+
+.calendar {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+
+  h2::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+
+  button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 1px solid $border;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $primary;
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: $border;
+  border: 1px solid $border;
+}
+
+.weekday,
+.day {
+  background: #fff;
+  padding: 0.5rem;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 600;
+}
+
+.day {
+  min-height: 6rem;
+
+  &.outside {
+    color: $muted;
+  }
+
+  &.today .number {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: $primary;
+    color: #fff;
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar {
+    padding: 0.5rem;
+  }
+
+  .weekday {
+    padding: 0.25rem 0;
+    font-size: 0.75rem;
+  }
+
+  .day {
+    min-height: 3.5rem;
+    padding: 0.25rem;
+  }
+}
